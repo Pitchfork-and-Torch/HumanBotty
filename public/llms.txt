@@ -3,7 +3,7 @@
 > Public maker guide for building a physical body for an AI you already talk to.
 
 - Site: https://humanbotty.jonbailey.xyz/
-- Version: 1.3.0
+- Version: 1.3.1
 - Maker: Jon Bailey / Pitchfork-and-Torch
 - License: MIT
 - Not an xAI product

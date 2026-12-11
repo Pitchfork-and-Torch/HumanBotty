@@ -6,7 +6,10 @@
     const root = document.getElementById(rootId);
     if (!root) return;
     fetch("/data/roadmap.json")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("roadmap");
+        return r.json();
+      })
       .then((r) => {
         (r.phases || []).forEach((p) => {
           const c = document.createElement("div");
@@ -23,6 +26,9 @@
             `<p${rootId === "phases" ? ' style="margin:0.75rem 0 0"' : ""}>${p.summary}</p>`;
           root.appendChild(c);
         });
+      })
+      .catch(() => {
+        root.textContent = "Could not load the phase list.";
       });
   }
 
@@ -30,7 +36,10 @@
     const root = document.getElementById("journal-root");
     if (!root) return;
     fetch("/data/journal.json")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("journal");
+        return r.json();
+      })
       .then((j) => {
         root.innerHTML = "";
         const entries = (j.entries || []).slice().sort((a, b) => b.date.localeCompare(a.date));
@@ -47,7 +56,7 @@
         });
       })
       .catch(() => {
-        root.innerHTML = "<p>Failed to load journal.json</p>";
+        root.textContent = "Could not load the guide log.";
       });
   }
 
@@ -63,7 +72,10 @@
       skip: "skip",
     };
     fetch("/data/bom.json")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("bom");
+        return r.json();
+      })
       .then((b) => {
         const tier = document.getElementById("tier-chip");
         const total = document.getElementById("total-chip");
@@ -92,7 +104,15 @@
           const title = document.createElement("h2");
           title.style.cssText =
             "margin:0 0 0.5rem;font-size:1rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--faint);border:none";
-          title.textContent = cat.replace("_", " ");
+          const catNames = {
+            compute: "Compute",
+            vision: "Vision",
+            audio_imu: "Audio and IMU",
+            motion: "Motion",
+            power_safety: "Power and safety",
+            structure: "Structure",
+          };
+          title.textContent = catNames[cat] || cat.split("_").join(" ");
           sec.appendChild(title);
           list.forEach((i) => {
             const klass =
@@ -101,7 +121,8 @@
             row.className = "bom-item";
             const check = document.createElement("div");
             check.className = "check";
-            check.title = i.status;
+            check.setAttribute("aria-hidden", "true");
+            check.title = statusLabel[i.status] || i.status;
             const mid = document.createElement("div");
             const nameLine = document.createElement("div");
             const strong = document.createElement("strong");
@@ -129,6 +150,11 @@
           });
           root.appendChild(sec);
         });
+      })
+      .catch(() => {
+        const progress = document.getElementById("progress-line");
+        if (progress) progress.textContent = "Could not load the parts list.";
+        root.textContent = "";
       });
   }
 
