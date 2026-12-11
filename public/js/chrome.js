@@ -1,6 +1,6 @@
 /** Shared header, sidebar, mobile drawer, footer. */
 (function () {
-  const VERSION = "1.3.0";
+  const VERSION = "1.3.1";
   const PAGE = document.body.getAttribute("data-page") || "home";
   const NAV = [
     {
@@ -86,7 +86,10 @@
           <span></span>
         </button>
       </header>
-      <div class="nav-drawer" id="nav-drawer" hidden>${sideHtml()}</div>
+      <div class="nav-drawer" id="nav-drawer" role="navigation" aria-label="Menu" hidden>
+        ${sideHtml()}
+        <p class="drawer-version">Guide ${VERSION}</p>
+      </div>
     `;
   }
 
@@ -115,12 +118,34 @@
 
   const toggle = document.querySelector(".nav-toggle");
   const drawer = document.getElementById("nav-drawer");
+  function closeDrawer() {
+    document.body.classList.remove("nav-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+    drawer.hidden = true;
+  }
+
   if (toggle && drawer) {
     toggle.addEventListener("click", () => {
       const open = document.body.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       drawer.hidden = !open;
+    });
+    drawer.addEventListener("click", (ev) => {
+      const link = ev.target.closest && ev.target.closest("a");
+      if (link && drawer.contains(link)) closeDrawer();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && document.body.classList.contains("nav-open")) {
+        closeDrawer();
+        toggle.focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.matchMedia("(min-width: 980px)").matches && document.body.classList.contains("nav-open")) {
+        closeDrawer();
+      }
     });
   }
 })();

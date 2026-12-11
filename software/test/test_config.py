@@ -32,7 +32,7 @@ class ConfigTests(unittest.TestCase):
         text = (ROOT / "setup.py").read_text(encoding="utf-8")
         self.assertIn("look_arbiter = humanbotty_sense_head.look_arbiter:main", text)
         version = (ROOT.parent / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertEqual(version, "1.3.0")
+        self.assertEqual(version, "1.3.1")
         self.assertIn(f'version="{version}"', text)
         pkg = (ROOT / "package.xml").read_text(encoding="utf-8")
         self.assertIn(f"<version>{version}</version>", pkg)
@@ -73,6 +73,14 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("[x, y, w, h]", text)
         self.assertIn("Do not add a face database", text)
         self.assertTrue(re.search(r"hardware or OS mute", text))
+        self.assertIn("allow_clear_estop", text)
+
+    def test_supervisor_reads_documented_allow_clear(self):
+        text = (ROOT / "humanbotty_sense_head" / "safety_supervisor.py").read_text(encoding="utf-8")
+        self.assertIn('declare_parameter("allow_clear"', text)
+        self.assertIn('declare_parameter("allow_clear_estop"', text)
+        self.assertIn("estop_clear_enabled", text)
+        self.assertIn("set allow_clear true in safety.yaml", text)
 
 
 if __name__ == "__main__":

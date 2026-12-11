@@ -21,7 +21,7 @@ Desired poses go to `/humanbotty/head/joint_desired`. Only the supervisor may em
 
 `/humanbotty/vision/face` is `std_msgs/Float32MultiArray` as `[x, y, w, h]` in normalized image coords (0-1). Do not add a face database. Boxes are ephemeral look targets only.
 
-Software e-stop clear is fail-closed: `allow_clear: false` in `config/safety.yaml` unless you deliberately opt in.
+Software e-stop clear is fail-closed: `allow_clear: false` in `config/safety.yaml` unless you deliberately opt in. The older name `allow_clear_estop` is an alias for the same switch.
 
 Privacy mute is a hardware or OS mute, not a software flag in this package.
 

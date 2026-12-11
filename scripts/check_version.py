@@ -58,8 +58,8 @@ for path in sorted((ROOT / "public").glob("*.html")):
 
 sitemap = (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8")
 lastmods = re.findall(r"<lastmod>(.*?)</lastmod>", sitemap)
-if not lastmods or any(item != "2026-09-30" for item in lastmods):
-    stale.append(f"sitemap lastmod not all 2026-09-30: {lastmods}")
+if not lastmods or any(item != "2026-12-10" for item in lastmods):
+    stale.append(f"sitemap lastmod not all 2026-12-10: {lastmods}")
 
 safety_html = (ROOT / "public" / "safety.html").read_text(encoding="utf-8")
 safety_needles = (

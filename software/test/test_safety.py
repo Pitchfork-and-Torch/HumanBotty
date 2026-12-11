@@ -6,6 +6,7 @@ from humanbotty_sense_head.safety import (
     SupervisorState,
     clear_estop,
     command_allowed,
+    estop_clear_enabled,
     gated_command,
     latch_estop,
 )
@@ -43,6 +44,16 @@ class SafetyTests(unittest.TestCase):
         clear_estop(st, True)
         self.assertFalse(st.estop_latched)
         self.assertTrue(command_allowed(st, 10.05, Limits(), True))
+
+    def test_documented_allow_clear_or_alias_opts_in(self):
+        self.assertFalse(estop_clear_enabled(False, False))
+        self.assertTrue(estop_clear_enabled(True, False))
+        self.assertTrue(estop_clear_enabled(False, True))
+        self.assertTrue(estop_clear_enabled(True, True))
+        # A YAML string must not fail open. bool("false") is True in Python.
+        self.assertFalse(estop_clear_enabled("false", "false"))
+        self.assertTrue(estop_clear_enabled("true", "false"))
+        self.assertTrue(estop_clear_enabled("false", "yes"))
 
 
 

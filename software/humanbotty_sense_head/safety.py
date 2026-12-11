@@ -36,6 +36,22 @@ def latch_estop(state: SupervisorState, pressed: bool) -> SupervisorState:
     return state
 
 
+def _opt_in_flag(value: object) -> bool:
+    """True only for a real opt-in. The string "false" must stay off."""
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "on"}
+    return bool(value)
+
+
+def estop_clear_enabled(allow_clear: object, allow_clear_estop: object) -> bool:
+    """Whether a latched software e-stop may be cleared.
+
+    safety.yaml documents allow_clear. allow_clear_estop is the older alias.
+    Either one opts in. Both off stays latched.
+    """
+    return _opt_in_flag(allow_clear) or _opt_in_flag(allow_clear_estop)
+
+
 def clear_estop(state: SupervisorState, allow_clear: bool) -> SupervisorState:
     if allow_clear:
         state.estop_latched = False

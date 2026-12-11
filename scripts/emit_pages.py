@@ -290,7 +290,7 @@ PAGES["body.html"] = wrap(
       </section>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Segment</th><th>Choice</th><th>Why</th></tr></thead>
+          <thead><tr><th scope="col">Segment</th><th scope="col">Choice</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><td>Head</td><td>Depth/stereo vision, mics, speaker, IMU, pan-tilt</td><td>Being there</td></tr>
             <tr><td>Compute</td><td>Jetson-class on the robot; PC for sim and training</td><td>Local reflexes</td></tr>
@@ -395,7 +395,7 @@ PAGES["phase1.html"] = wrap(
       </section>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>ID</th><th>Milestone</th><th>Status</th></tr></thead>
+          <thead><tr><th scope="col">ID</th><th scope="col">Milestone</th><th scope="col">Status</th></tr></thead>
           <tbody>
             <tr><td>1.0</td><td>BOM freeze (strong)</td><td><span class="status done">done</span></td></tr>
             <tr><td>1.1</td><td>Order compute + cameras + IMU</td><td><span class="status active">you</span></td></tr>
@@ -456,7 +456,7 @@ PAGES["power.html"] = wrap(
         <h1>Power and wiring</h1>
         <p class="lede">Sense Head. Two rails. E-stop kills actuators. Common ground by design.</p>
       </header>
-      <pre class="diagram">                    WALL AC
+      <pre class="diagram" role="img" aria-label="Wall AC splits into a 12V servo rail and a logic rail. The e-stop is in series on the servo rail. Logic and servo grounds meet at one star point.">                    WALL AC
                        |
               +--------+--------+
               |                 |
@@ -489,7 +489,7 @@ PAGES["power.html"] = wrap(
       </section>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+          <thead><tr><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead>
           <tbody>
             <tr><td>Reboots when servos move</td><td>Brown-out</td><td>Separate rails; bigger servo PSU</td></tr>
             <tr><td>Servo jitter</td><td>Bad ground / noise</td><td>Star ground; bulk cap on servo rail</td></tr>
@@ -618,7 +618,7 @@ PAGES["learning.html"] = wrap(
       </header>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>When</th><th>Skill</th><th>How</th></tr></thead>
+          <thead><tr><th scope="col">When</th><th scope="col">Skill</th><th scope="col">How</th></tr></thead>
           <tbody>
             <tr><td>Now</td><td>Project discipline + safety</td><td>This site + checklists</td></tr>
             <tr><td>Phase 0-1</td><td>Linux CLI, Python, frames/URDF</td><td>Sim + Jetson/Pi bring-up</td></tr>

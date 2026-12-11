@@ -1,6 +1,6 @@
 {
   "project": "HumanBotty",
-  "updated": "2026-09-30",
+  "updated": "2026-12-10",
   "entries": [
     {
       "id": "2026-07-25-reference-design",
@@ -36,6 +36,13 @@
       "title": "Safety checklist marks stay on this device",
       "tags": ["safety", "site"],
       "body": "The Phase 1 checklist on the safety page can be marked in the browser. Marks are a reminder for the person at that device. They do not certify the build, and they do not change the e-stop, the supervisor, or the hard rules."
+    },
+    {
+      "id": "2026-12-10-estop-clear",
+      "date": "2026-12-10",
+      "title": "Software e-stop clear follows allow_clear",
+      "tags": ["software", "safety"],
+      "body": "The safety supervisor now reads allow_clear in safety.yaml when deciding whether a latched software e-stop can be cleared. The older name allow_clear_estop still works as an alias. Both stay false unless you opt in. Phone menus list each section as its own row, and small labels are darker so they stay readable. Guide version 1.3.1."
     }
   ]
 }
