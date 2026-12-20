@@ -27,15 +27,15 @@ Sense-first hybrid: humanoid head and arms on a practical wheeled base. Start wi
 ## Pages
 
 - / start
-- /start.html order of operations
-- /body.html morphology
-- /safety.html doctrine
-- /phase1.html Sense Head
-- /bom.html parts list
-- /power.html dual-rail wiring
-- /software.html ROS 2 stack
-- /roadmap.html phases 0-5
-- /learning.html just-in-time skills
-- /log.html public recipe history
+- /start order of operations
+- /body morphology
+- /safety doctrine
+- /phase1 Sense Head
+- /bom parts list
+- /power dual-rail wiring
+- /software ROS 2 stack
+- /roadmap phases 0-5
+- /learning just-in-time skills
+- /log public recipe history
 
 EN-only while i18n is paused.

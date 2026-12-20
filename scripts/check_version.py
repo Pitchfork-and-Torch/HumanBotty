@@ -21,7 +21,8 @@ needles = [
     (ROOT / "README.md", f"version-{VERSION}-"),
     (ROOT / "README.md", "](VERSION)"),
     (ROOT / "public" / "llms.txt", f"Version: {VERSION}"),
-    (ROOT / "public" / "js" / "chrome.js", f'const VERSION = "{VERSION}"'),
+    (ROOT / "public" / "index.html", f"Live {VERSION}<"),
+    (ROOT / "public" / "index.html", f"Guide {VERSION}<"),
     (ROOT / "public" / "index.html", f"og.jpg?v={VERSION}"),
     (ROOT / "public" / "index.html", f'href="/apple-touch-icon.png?v={VERSION}" sizes="180x180"'),
     (ROOT / "scripts" / "emit_pages.py", 'apple-touch-icon.png?v={VERSION}" sizes="180x180"'),
@@ -48,7 +49,7 @@ page_needles = (
     'property="og:image:alt"',
     'name="twitter:image:alt"',
     'class="skip" href="#main"',
-    '<main class="main" id="main">',
+    '<main class="main" id="main"',
 )
 for path in sorted((ROOT / "public").glob("*.html")):
     text = path.read_text(encoding="utf-8")
@@ -56,17 +57,21 @@ for path in sorted((ROOT / "public").glob("*.html")):
         if needle not in text:
             stale.append(f"MISSING {needle!r} in {path.relative_to(ROOT)}")
 
+emit_src = (ROOT / "scripts" / "emit_pages.py").read_text(encoding="utf-8")
+lastmod = re.search(r'^LASTMOD = "(\d{4}-\d{2}-\d{2})"$', emit_src, re.M)
 sitemap = (ROOT / "public" / "sitemap.xml").read_text(encoding="utf-8")
 lastmods = re.findall(r"<lastmod>(.*?)</lastmod>", sitemap)
-if not lastmods or any(item != "2026-12-10" for item in lastmods):
-    stale.append(f"sitemap lastmod not all 2026-12-10: {lastmods}")
+if not lastmod:
+    stale.append("scripts/emit_pages.py has no LASTMOD date")
+elif not lastmods or any(item != lastmod.group(1) for item in lastmods):
+    stale.append(f"sitemap lastmod not all {lastmod.group(1)}: {lastmods}")
 
 safety_html = (ROOT / "public" / "safety.html").read_text(encoding="utf-8")
 safety_needles = (
     'id="safety-marks"',
     'id="safety-progress"',
     'id="safety-clear"',
-    f'/js/safety-marks.js?v={VERSION}"',
+    'src="/js/safety-marks.js?v=',
     "does not certify the build",
 )
 for needle in safety_needles:
