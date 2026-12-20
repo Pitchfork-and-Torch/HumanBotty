@@ -26,7 +26,7 @@ Motor commands never bypass the supervisor. The ROS package is the software half
 
 ## Software (MIT)
 
-ROS 2 package: [`software/`](software/). Guide: [software.html](https://humanbotty.jonbailey.xyz/software.html)
+ROS 2 package: [`software/`](software/). Guide: [humanbotty.jonbailey.xyz/software](https://humanbotty.jonbailey.xyz/software)
 
 ```
 cd software
@@ -46,12 +46,20 @@ ros2 launch humanbotty_sense_head sense_head.launch.py
 
 ## Site
 
-Static files live in `public/`. Advertised version is `1.3.1` (`VERSION`). Phase 1 safety marks stay in the browser on this device. A mark is a reminder. It does not certify the build. After copy edits:
+Static files live in `public/`. Advertised version is `1.3.1` (`VERSION`). Phase 1 safety marks stay in the browser on this device. A mark is a reminder. It does not certify the build.
+
+Pages, the 404 page, and the sitemap are written by `scripts/emit_pages.py` from the copy in that script and the JSON in `public/data/`. Edit those, not the HTML. After copy, style, or script edits:
 
 ```powershell
 py -3 scripts/emit_pages.py
 py -3 scripts/check_version.py
+py -3 scripts/check_site.py
+node --test scripts/test_safety_marks.js
 ```
+
+`check_site.py` fails on stale pages, broken internal links, skipped heading levels, inline styles or scripts, and script hosts the Content-Security-Policy in `public/_headers` does not allow. Page addresses have no `.html` (`/start`, `/bom`); the old `.html` addresses redirect.
+
+`scripts/compose_assets.py` rebuilds the icons, share card, and hero image sizes from the source art (needs Pillow 11.3 or newer).
 
 Ship the public folder with `.\deploy.ps1`.
 

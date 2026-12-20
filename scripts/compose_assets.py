@@ -14,6 +14,9 @@ FONT_DISPLAY = PUBLIC / "fonts" / "fontshare" / "clash-display" / "otf" / "Clash
 FONT_SANS = PUBLIC / "fonts" / "fontshare" / "satoshi" / "otf" / "Satoshi-Medium.otf"
 FONT_SANS_REG = PUBLIC / "fonts" / "fontshare" / "satoshi" / "otf" / "Satoshi-Regular.otf"
 
+# The hero master is 1280px wide, so the ladder stops there.
+HERO_WIDTHS = (640, 960, 1280)
+
 CYAN = (61, 224, 255, 255)
 COPPER = (201, 137, 90, 255)
 CREAM = (232, 236, 244, 255)
@@ -45,6 +48,14 @@ def save_png(im: Image.Image, path: Path) -> None:
     im.save(path, "PNG", optimize=True)
 
 
+def save_hero_ladder(hero: Image.Image) -> None:
+    """Small AVIF and WebP copies of the hero for <picture>. AVIF needs Pillow 11.3+."""
+    for width in HERO_WIDTHS:
+        frame = cover(hero, width, width * 9 // 16)
+        frame.save(PUBLIC / "assets" / f"hero-{width}.avif", "AVIF", quality=60, speed=2)
+        frame.save(PUBLIC / "assets" / f"hero-{width}.webp", "WEBP", quality=78, method=6)
+
+
 def main() -> None:
     MASTERS.mkdir(parents=True, exist_ok=True)
     hero_src = MASTERS / "hero-sense-head.jpg"
@@ -59,6 +70,7 @@ def main() -> None:
     mark = Image.open(mark_src)
 
     save_jpeg(cover(hero, 1600, 900), PUBLIC / "assets" / "hero.jpg", 90)
+    save_hero_ladder(hero)
     save_jpeg(cover(atelier, 1600, 900), PUBLIC / "assets" / "atelier.jpg", 88)
 
     # OG 1200x630: sense-head with left text well (cleaner than the atelier frame)
@@ -91,6 +103,7 @@ def main() -> None:
     icon = cover(mark, 1024, 1024)
     save_png(icon.resize((512, 512), Image.Resampling.LANCZOS), PUBLIC / "icon-512.png")
     save_png(icon.resize((192, 192), Image.Resampling.LANCZOS), PUBLIC / "icon-192.png")
+    save_png(icon.resize((64, 64), Image.Resampling.LANCZOS), PUBLIC / "icon-64.png")
     save_png(icon.resize((32, 32), Image.Resampling.LANCZOS), PUBLIC / "favicon.png")
     print("assets ok")
 

@@ -1,0 +1,20 @@
+/* Without scripts the phone menu cannot open, so the guide links sit in the page flow. */
+.nav-toggle { display: none; }
+
+@media (max-width: 979.98px) {
+  .shell {
+    display: flex;
+    flex-direction: column;
+  }
+  .side-nav {
+    position: static;
+    order: 2;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-top: 1px solid var(--border);
+  }
+}
